@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>繁荣封面</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>繁荣封面</h1>
+    <p>把今天穿成头版</p>
+  </header>
+  <main id="stage">
+    <canvas id="cover" width="1080" height="1440" aria-label="封面预览"></canvas>
+    <p id="hint" role="status">正在排版…若长时间没有画面，请退出后重新打开。</p>
+  </main>
+  <section id="panel">
+    <nav id="tabs">
+      <button type="button" data-tab="photo" class="on">照片</button>
+      <button type="button" data-tab="level">浓度</button>
+      <button type="button" data-tab="detail">亮点</button>
+      <button type="button" data-tab="scene">现场</button>
+      <button type="button" data-tab="claim">主张</button>
+    </nav>
+    <div class="pane on" id="pane-photo">
+      <div class="row">
+        <label class="btn solid">选我的穿搭照<input id="file" type="file" accept="image/*"></label>
+        <button type="button" class="btn" id="rotate">旋转</button>
+      </div>
+      <label class="slide">缩放<input id="zoom" type="range" min="100" max="250" value="100"></label>
+      <p class="tip">在封面上拖动可调整位置。照片只在本机处理。</p>
+    </div>
+    <div class="pane" id="pane-level">
+      <label class="slide">繁荣浓度 <b id="levelText">40%</b><input id="level" type="range" min="0" max="100" step="20" value="40"></label>
+      <p class="tip" id="levelTip"></p>
+    </div>
+    <div class="pane" id="pane-detail">
+      <p class="tip">点一下封面上的穿搭细节，放大你的“繁荣点”（最多 3 处）。</p>
+      <div class="chips" id="tags"></div>
+      <div class="row"><button type="button" class="btn" id="undo">撤销一处</button></div>
+    </div>
+    <div class="pane" id="pane-scene">
+      <div class="chips" id="scenes"></div>
+      <p class="tip">繁荣主色</p>
+      <div class="chips" id="colors"></div>
+    </div>
+    <div class="pane" id="pane-claim">
+      <div class="chips" id="claims"></div>
+      <input id="claim" type="text" maxlength="14" placeholder="或写下你的繁荣主张（14 字内）">
+    </div>
+  </section>
+  <footer>
+    <button type="button" class="btn" id="save" disabled>保存封面</button>
+    <button type="button" class="btn solid" id="post" disabled>发笔记 #繁荣主义</button>
+  </footer>
+  <div id="modal" hidden>
+    <p id="modalText"></p>
+    <img id="modalImg" alt="生成的封面">
+    <button type="button" class="btn solid" id="modalClose">关闭</button>
+  </div>
+</div>
+<script defer src="./draw.js"></script>
+<script defer src="./app.js"></script>
+</body>
+</html>
